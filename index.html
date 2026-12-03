@@ -3,950 +3,151 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Poath Road</title>
-  <meta name="description" content="Poath Road is an ASX-focused investment fund offering paid subscription access to its research and trade activity." />
+  <title>Poath Road — Investment Management</title>
+  <meta name="description" content="Poath Road is a Melbourne-based global equity investment manager." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0a1628;
-      --navy-mid: #132038;
-      --slate: #3d4f65;
-      --stone: #6b7a8d;
-      --silver: #94a3b3;
-      --cream: #faf9f6;
-      --white: #ffffff;
-      --gold: #b8944a;
-      --rule: rgba(10, 22, 40, 0.10);
-      --rule-dark: rgba(255,255,255,0.10);
+      --ink: #0a1628;
+      --muted: #6b7a8d;
+      --paper: #faf9f6;
       --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
       --sans: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      --maxw: 1080px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
 
     body {
-      color: var(--navy);
-      background: var(--cream);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.65;
+      color: var(--ink);
+      background: var(--paper);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
 
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(calc(100% - 48px), var(--maxw));
-      margin: 0 auto;
-    }
-
-    /* ───────── MASTHEAD ───────── */
-    .masthead {
-      background: var(--navy);
-      border-bottom: 1px solid var(--rule-dark);
-    }
-
-    .masthead-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 72px;
-      gap: 24px;
-    }
-
-    .wordmark {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-    }
-
-    .wordmark-name {
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--white);
-      letter-spacing: 0.02em;
-    }
-
-    .wordmark-sub {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--silver);
-      font-weight: 500;
-    }
-
-    .masthead-nav {
-      display: flex;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .masthead-nav a {
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      color: var(--silver);
-      transition: color 0.2s;
-    }
-
-    .masthead-nav a:hover { color: var(--white); }
-
-    /* ───────── HERO ───────── */
-    .hero {
-      padding: 120px 0 104px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .hero-inner {
-      max-width: 740px;
-    }
-
-    .hero-eyebrow {
-      font-size: 12px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 36px;
-    }
-
-    .hero h1 {
-      font-family: var(--serif);
-      font-size: clamp(38px, 5.2vw, 58px);
-      line-height: 1.12;
-      letter-spacing: -0.015em;
-      font-weight: 500;
-      color: var(--navy);
-      margin-bottom: 48px;
-    }
-
-    .hero-body {
-      max-width: 620px;
-    }
-
-    .hero-body p {
-      color: var(--slate);
-      font-size: 17px;
-      line-height: 1.75;
-      margin-bottom: 20px;
-    }
-
-    .hero-body p:last-child { margin-bottom: 0; }
-
-    .hero-principles {
-      margin-top: 80px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 2px solid var(--navy);
-    }
-
-    .principle {
-      padding: 32px 32px 32px 32px;
-      border-right: 1px solid var(--rule);
-    }
-
-    .principle:first-child { padding-left: 0; }
-    .principle:last-child { border-right: none; padding-right: 0; }
-
-    .principle-label {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--stone);
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .principle-text {
-      font-family: var(--serif);
-      font-size: 18px;
-      line-height: 1.4;
-      color: var(--navy);
-      font-weight: 500;
-    }
-
-    /* ───────── SECTIONS ───────── */
-    .section {
-      padding: 120px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .section-label {
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--stone);
-      font-weight: 600;
-      margin-bottom: 24px;
-    }
-
-    .section h2 {
-      font-family: var(--serif);
-      font-size: clamp(30px, 4vw, 44px);
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      font-weight: 500;
-      color: var(--navy);
-      margin-bottom: 24px;
-    }
-
-    .section-intro {
-      max-width: 600px;
-      color: var(--slate);
-      font-size: 16px;
-      line-height: 1.75;
-      margin-bottom: 72px;
-    }
-
-    /* ───────── ECONOMICS ───────── */
-    .econ-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--rule);
-      border: 1px solid var(--rule);
-    }
-
-    .econ-cell {
-      background: var(--white);
-      padding: 52px;
-    }
-
-    .econ-cell h3 {
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 600;
-      margin-bottom: 20px;
-      line-height: 1.25;
-    }
-
-    .econ-cell p {
-      color: var(--slate);
-      line-height: 1.75;
-      margin-bottom: 14px;
-      font-size: 15px;
-    }
-
-    .econ-cell p:last-child { margin-bottom: 0; }
-
-    .econ-label {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--stone);
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .econ-figure {
-      font-family: var(--serif);
-      font-size: 40px;
-      font-weight: 500;
-      line-height: 1;
-      color: var(--navy);
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-
-    .econ-row {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 15px;
-      color: var(--slate);
-    }
-
-    .econ-row:first-of-type { border-top: 1px solid var(--rule); }
-
-    .econ-row-label {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--stone);
-      font-weight: 600;
-      padding-top: 2px;
-    }
-
-    .econ-highlight {
-      background: var(--cream);
-      border: 1px solid var(--rule);
-      padding: 32px 36px;
-      margin-top: 36px;
-    }
-
-    .econ-highlight p {
-      color: var(--navy);
-      font-size: 16px;
-      font-weight: 500;
-      line-height: 1.65;
-      margin-bottom: 0;
-    }
-
-    /* ───────── APPROACH ───────── */
-    .approach-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 1px;
-      background: var(--rule);
-      border: 1px solid var(--rule);
-    }
-
-    .approach-cell {
-      background: var(--white);
-      padding: 44px;
-    }
-
-    .approach-cell h3 {
-      font-family: var(--serif);
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 12px;
-      line-height: 1.25;
-    }
-
-    .approach-cell p {
-      color: var(--slate);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    /* ───────── SUBSCRIPTION ───────── */
-    .subscription-card {
-      border: 1px solid var(--navy);
-      background: var(--white);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .sub-left {
-      padding: 60px 56px;
-      border-right: 1px solid var(--rule);
-    }
-
-    .sub-right {
-      padding: 60px 56px;
+    section {
+      min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 24px;
     }
 
-    .sub-tag {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--stone);
-      font-weight: 600;
-      margin-bottom: 16px;
+    /* ── Logo: each shape is drawn along its path ── */
+    .logo {
+      width: clamp(72px, 12vw, 104px);
+      height: auto;
+      margin-bottom: 36px;
+      overflow: visible;
     }
 
-    .sub-title {
+    .logo * {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+    }
+
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    .name {
       font-family: var(--serif);
-      font-size: 28px;
-      font-weight: 600;
-      line-height: 1.2;
-      margin-bottom: 28px;
-    }
-
-    .sub-price {
-      font-family: var(--serif);
-      font-size: clamp(44px, 5vw, 56px);
+      font-size: clamp(34px, 6vw, 52px);
       font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      color: var(--navy);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
     }
 
-    .sub-price-period {
-      display: block;
-      margin-top: 8px;
-      font-family: var(--sans);
-      font-size: 13px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--stone);
-      font-weight: 500;
-    }
-
-    .sub-desc {
-      margin-top: 28px;
-      color: var(--slate);
-      font-size: 15px;
-      line-height: 1.75;
-      max-width: 38ch;
-    }
-
-    .sub-terms {
-      list-style: none;
-    }
-
-    .sub-terms li {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--rule);
-      color: var(--slate);
-      font-size: 15px;
-      line-height: 1.55;
-      display: grid;
-      grid-template-columns: 100px 1fr;
-      gap: 16px;
-    }
-
-    .sub-terms li:first-child {
-      border-top: 1px solid var(--rule);
-    }
-
-    .sub-terms-label {
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--stone);
-      font-weight: 600;
-      padding-top: 2px;
-    }
-
-    .sub-footer {
-      margin-top: 36px;
-      padding-top: 28px;
-      border-top: 2px solid var(--navy);
-    }
-
-    .sub-cta {
-      display: inline-block;
-      padding: 15px 40px;
-      background: var(--navy);
-      color: var(--white);
-      font-size: 13px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .sub-cta:hover { background: var(--navy-mid); }
-
-    .sub-cta-note {
+    .descriptor {
       margin-top: 14px;
-      font-size: 13px;
-      color: var(--stone);
-    }
-
-    /* ───────── DISCLOSURE ───────── */
-    .disclosure {
-      padding: 72px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .disclosure-inner {
-      border-top: 1px solid var(--rule);
-      padding-top: 28px;
-    }
-
-    .disclosure-label {
-      font-size: 11px;
-      letter-spacing: 0.18em;
+      font-family: var(--sans);
+      font-size: clamp(11px, 1.4vw, 13px);
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-indent: 0.28em;
       text-transform: uppercase;
-      color: var(--stone);
-      font-weight: 600;
-      margin-bottom: 12px;
+      color: var(--muted);
     }
 
-    .disclosure-text {
-      color: var(--stone);
-      font-size: 14px;
-      line-height: 1.75;
-      max-width: 76ch;
+    .name, .descriptor {
+      opacity: 0;
+      animation: rise 1.2s ease 1.6s forwards;
     }
 
-    /* ───────── FOOTER ───────── */
-    .site-footer {
-      background: var(--navy);
-      color: var(--silver);
-      padding: 56px 0;
+    .descriptor { animation-delay: 2s; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: none; }
     }
 
-    .footer-inner {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 40px;
-      align-items: start;
-    }
-
-    .footer-brand {
+    .statement {
       font-family: var(--serif);
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--white);
-      margin-bottom: 12px;
+      font-size: clamp(26px, 4.2vw, 42px);
+      font-weight: 400;
+      line-height: 1.25;
+      max-width: 18em;
+      text-wrap: balance;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
     }
 
-    .footer-address {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--silver);
-      margin-bottom: 16px;
-    }
+    .statement.in { opacity: 1; transform: none; }
 
-    .footer-legal-links {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .footer-legal-links a {
-      font-size: 13px;
-      color: var(--silver);
-      border-bottom: 1px solid var(--rule-dark);
-      padding-bottom: 1px;
-      transition: color 0.2s;
-    }
-
-    .footer-legal-links a:hover { color: var(--white); }
-
-    .footer-right {
-      text-align: right;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .footer-right a {
-      color: var(--silver);
-      border-bottom: 1px solid var(--rule-dark);
-      padding-bottom: 1px;
-    }
-
-    .footer-disclaimer {
-      margin-top: 40px;
-      padding-top: 24px;
-      border-top: 1px solid var(--rule-dark);
-      font-size: 12px;
-      line-height: 1.75;
-      color: var(--stone);
-      max-width: 80ch;
-    }
-
-    /* ───────── RESPONSIVE ───────── */
-    @media (max-width: 860px) {
-      .hero-principles { grid-template-columns: 1fr; }
-      .principle {
-        border-right: none;
-        border-bottom: 1px solid var(--rule);
-        padding: 20px 0;
-      }
-      .principle:last-child { border-bottom: none; }
-      .econ-grid { grid-template-columns: 1fr; }
-      .approach-grid { grid-template-columns: 1fr; }
-      .subscription-card { grid-template-columns: 1fr; }
-      .sub-left { border-right: none; border-bottom: 1px solid var(--rule); }
-      .footer-inner { grid-template-columns: 1fr; }
-      .footer-right { text-align: left; }
-    }
-
-    @media (max-width: 600px) {
-      .container { width: min(calc(100% - 32px), var(--maxw)); }
-      .masthead-nav { gap: 20px; }
-      .masthead-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 20px 0;
-        gap: 12px;
-      }
-      .hero { padding: 72px 0 64px; }
-      .section { padding: 72px 0; }
-      .econ-cell { padding: 32px; }
-      .approach-cell { padding: 28px; }
-      .sub-left, .sub-right { padding: 32px; }
-      .sub-terms li { grid-template-columns: 1fr; gap: 4px; }
-      .econ-row { grid-template-columns: 1fr; gap: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      .logo *, .name, .descriptor { animation: none; opacity: 1; stroke-dashoffset: 0; }
+      .statement { transition: none; opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ───── MASTHEAD ───── -->
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <a href="#top" class="wordmark" aria-label="Poath Road home">
-        <span class="wordmark-name">Poath Road</span>
-      </a>
-      <nav class="masthead-nav" aria-label="Primary navigation">
-        <a href="#economics">Economics</a>
-        <a href="#approach">Approach</a>
-        <a href="#subscription">Subscription</a>
-        <a href="mailto:enquiries@poathroad.com.au">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <main>
+    <section>
+      <!-- LOGO PLACEHOLDER: replace the contents of this <svg> (and its viewBox)
+           with the real logo paths. Every shape inside is drawn automatically. -->
+      <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Poath Road logo">
+        <circle cx="50" cy="50" r="46" />
+        <path d="M38 96 C 38 70, 62 62, 62 38 C 62 24, 56 12, 50 4" />
+      </svg>
 
-  <main id="top">
-
-    <!-- ───── HERO ───── -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-inner">
-          <div class="hero-eyebrow">ASX Equity Research</div>
-          <h1>Same positions. Same performance. No management or performance fees.</h1>
-          <div class="hero-body">
-            <p>
-              Poath Road manages a concentrated ASX equity portfolio. Investors in the
-              fund pay management and performance fees on their capital. Subscribers to
-              the research do not.
-            </p>
-            <p>
-              A research subscription gives you access to the same positions, the same
-              thesis work, and the same trade activity — for an annual subscription. How
-              much capital you allocate, and how you size each position, is entirely
-              your decision.
-            </p>
-          </div>
-        </div>
-
-        <div class="hero-principles">
-          <div class="principle">
-            <div class="principle-label">What you see</div>
-            <div class="principle-text">Every position the fund holds, as it is initiated, managed, and exited.</div>
-          </div>
-          <div class="principle">
-            <div class="principle-label">What you pay</div>
-            <div class="principle-text">A$5,000 per year. No percentage of capital. No performance fee.</div>
-          </div>
-          <div class="principle">
-            <div class="principle-label">What you decide</div>
-            <div class="principle-text">Your own allocation, sizing, and timing.</div>
-          </div>
-        </div>
-      </div>
+      <h1 class="name">Poath Road</h1>
+      <p class="descriptor">Investment Management</p>
     </section>
 
-    <!-- ───── ECONOMICS ───── -->
-    <section class="section" id="economics">
-      <div class="container">
-        <div class="section-label">Economics</div>
-        <h2>The arithmetic of access versus ownership</h2>
-        <p class="section-intro">
-          Fund investors and research subscribers see the same positions. The
-          difference is the fee structure and who controls capital allocation.
-        </p>
-
-        <div class="econ-grid">
-          <div class="econ-cell">
-            <div class="econ-label">Invest in the fund</div>
-            <h3>You allocate capital to Poath Road. We manage it.</h3>
-            <div class="econ-row">
-              <span class="econ-row-label">Mgmt fee</span>
-              <span>Percentage of funds under management, charged annually</span>
-            </div>
-            <div class="econ-row">
-              <span class="econ-row-label">Perf fee</span>
-              <span>Percentage of returns above the benchmark, charged on performance</span>
-            </div>
-            <div class="econ-row">
-              <span class="econ-row-label">Sizing</span>
-              <span>Determined by the fund</span>
-            </div>
-            <div class="econ-row">
-              <span class="econ-row-label">Liquidity</span>
-              <span>Subject to fund terms and redemption windows</span>
-            </div>
-            <p style="margin-top: 24px;">
-              This is the conventional arrangement. You delegate capital and pay for
-              the management of it. The fees compound against your returns over time.
-            </p>
-          </div>
-          <div class="econ-cell">
-            <div class="econ-label">Subscribe to the research</div>
-            <h3>You see the same positions. You manage your own capital.</h3>
-            <div class="econ-row">
-              <span class="econ-row-label">Cost</span>
-              <span>A$5,000 per year</span>
-            </div>
-            <div class="econ-row">
-              <span class="econ-row-label">Fees on capital</span>
-              <span>None</span>
-            </div>
-            <div class="econ-row">
-              <span class="econ-row-label">Sizing</span>
-              <span>Your decision, based on the fund's published activity</span>
-            </div>
-            <div class="econ-row">
-              <span class="econ-row-label">Liquidity</span>
-              <span>You hold directly. No lock-up, no redemption process.</span>
-            </div>
-            <div class="econ-highlight">
-              <p>
-                A $1,000,000 portfolio returning 20% in a year typically loses
-                over $50,000 to management and performance fees. The research
-                subscription is A$5,000.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+    <section>
+      <p class="statement">Melbourne-based global equity investment manager.</p>
     </section>
-
-    <!-- ───── APPROACH ───── -->
-    <section class="section" id="approach">
-      <div class="container">
-        <div class="section-label">Approach</div>
-        <h2>What subscribers receive</h2>
-        <p class="section-intro">
-          Subscribers access the research and trade commentary behind the fund's
-          positions. The output follows the lifecycle of each holding.
-        </p>
-
-        <div class="approach-grid">
-          <div class="approach-cell">
-            <h3>Initiation</h3>
-            <p>
-              When the fund enters a new position, subscribers receive the
-              thesis, valuation framework, key risks, and expected catalysts.
-            </p>
-          </div>
-          <div class="approach-cell">
-            <h3>Management</h3>
-            <p>
-              As positions are managed — adds, trims, or changes in conviction —
-              subscribers receive updates explaining the rationale and any
-              revisions to the thesis.
-            </p>
-          </div>
-          <div class="approach-cell">
-            <h3>Exit</h3>
-            <p>
-              When the fund exits a position, subscribers are notified with
-              a summary of the outcome and the reasoning behind the close.
-            </p>
-          </div>
-        </div>
-
-        <p style="max-width: 600px; color: var(--slate); font-size: 15px; line-height: 1.75; margin-top: 48px;">
-          Research cadence is driven by portfolio activity. When the book is stable,
-          output is low. When positions are being initiated or managed actively,
-          output increases. There is no obligation to produce volume.
-        </p>
-      </div>
-    </section>
-
-    <!-- ───── SUBSCRIPTION ───── -->
-    <section class="section" id="subscription">
-      <div class="container">
-        <div class="section-label">Subscription</div>
-        <h2>Terms</h2>
-        <p class="section-intro">
-          Annual subscription to the fund's research output.
-        </p>
-
-        <div class="subscription-card">
-          <div class="sub-left">
-            <div class="sub-tag">Annual</div>
-            <div class="sub-title">Research subscription</div>
-            <div class="sub-price">
-              A$5,000
-              <span class="sub-price-period">per annum</span>
-            </div>
-            <p class="sub-desc">
-              Access to the fund's published research, trade entries,
-              position updates, and thesis revisions for the duration of
-              the subscription term.
-            </p>
-          </div>
-          <div class="sub-right">
-            <ul class="sub-terms">
-              <li>
-                <span class="sub-terms-label">Term</span>
-                <span>12 months from date of subscription</span>
-              </li>
-              <li>
-                <span class="sub-terms-label">Scope</span>
-                <span>All published research and trade commentary during the term</span>
-              </li>
-              <li>
-                <span class="sub-terms-label">Alignment</span>
-                <span>Every published company is held by the fund at time of publication</span>
-              </li>
-              <li>
-                <span class="sub-terms-label">Suitability</span>
-                <span>Experienced, self-directed investors using this as one input to their own process</span>
-              </li>
-            </ul>
-            <div class="sub-footer">
-              <a href="mailto:enquiries@poathroad.com.au" class="sub-cta">Enquire</a>
-              <p class="sub-cta-note">Access is by application. Respond via email.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ───── DISCLOSURE ───── -->
-    <section class="disclosure">
-      <div class="container">
-        <div class="disclosure-inner">
-          <div class="disclosure-label">Important information</div>
-          <p class="disclosure-text">
-            This website is informational only and does not constitute financial advice,
-            a recommendation, an offer, or a solicitation to invest. Past performance
-            is not indicative of future results. Capital invested is at risk. The
-            research subscription does not constitute a managed investment scheme,
-            financial product, or advisory relationship. Subscribers make their own
-            investment decisions and bear full responsibility for their own outcomes.
-            The fee comparison presented is illustrative only and uses assumed rates
-            for general context. Actual fund terms may differ. Subscribers should
-            obtain independent professional advice before making any investment decision.
-          </p>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- ───── FOOTER ───── -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div>
-          <div class="footer-brand">Poath Road</div>
-          <div class="footer-address">
-            Melbourne, Victoria<br>
-            Australia
-          </div>
-        </div>
-        <div class="footer-right">
-          <a href="mailto:enquiries@poathroad.com.au">enquiries@poathroad.com.au</a>
-        </div>
-      </div>
-      <div class="footer-disclaimer">
-        © Poath Road. All rights reserved. Information provided
-        is general in nature and has been prepared without taking into account your
-        objectives, financial situation, or needs.
-      </div>
-    </div>
-  </footer>
-
-  <!-- ───── PASSCODE GATE ───── -->
-  <div id="gate" class="gate">
-    <div class="gate-inner">
-      <div class="gate-brand">Poath Road</div>
-      <div class="gate-prompt">Enter access code</div>
-      <input
-        id="gate-input"
-        class="gate-input"
-        type="password"
-        inputmode="numeric"
-        maxlength="5"
-        autocomplete="off"
-        autofocus
-        aria-label="Five digit access code"
-      />
-      <div id="gate-error" class="gate-error"></div>
-    </div>
-  </div>
-
-  <style>
-    /* gate hides everything behind it */
-    .masthead, main, .site-footer { display: none; }
-
-    .gate {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gate-inner {
-      text-align: center;
-      width: min(360px, calc(100% - 48px));
-    }
-
-    .gate-brand {
-      font-family: var(--serif);
-      font-size: 28px;
-      font-weight: 600;
-      color: var(--white);
-      letter-spacing: 0.02em;
-      margin-bottom: 6px;
-    }
-
-    .gate-sub {
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--silver);
-      font-weight: 500;
-      margin-bottom: 56px;
-    }
-
-    .gate-prompt {
-      font-size: 13px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--stone);
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .gate-input {
-      width: 200px;
-      padding: 14px 0;
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid var(--silver);
-      color: var(--white);
-      font-family: var(--sans);
-      font-size: 28px;
-      letter-spacing: 0.5em;
-      text-align: center;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .gate-input:focus {
-      border-bottom-color: var(--gold);
-    }
-
-    .gate-error {
-      margin-top: 20px;
-      font-size: 13px;
-      color: #c0564b;
-      min-height: 20px;
-    }
-
-    .gate--hidden { display: none; }
-    .content--visible { display: block !important; }
-  </style>
-
   <script>
-    (function() {
-      var code = '24642';
-      var input = document.getElementById('gate-input');
-      var gate = document.getElementById('gate');
-      var error = document.getElementById('gate-error');
+    // Normalise every logo shape to length 1 so the draw animation works for any path.
+    document.querySelectorAll('.logo *').forEach(function (el) {
+      el.setAttribute('pathLength', '1');
+    });
 
-      input.addEventListener('input', function() {
-        error.textContent = '';
-        if (input.value.length === 5) {
-          if (input.value === code) {
-            gate.classList.add('gate--hidden');
-            document.querySelector('.masthead').classList.add('content--visible');
-            document.querySelector('main').classList.add('content--visible');
-            document.querySelector('.site-footer').classList.add('content--visible');
-          } else {
-            error.textContent = 'Incorrect code';
-            input.value = '';
+    var statement = document.querySelector('.statement');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            statement.classList.add('in');
+            observer.disconnect();
           }
-        }
-      });
-    })();
+        });
+      }, { threshold: 0.4 }).observe(statement);
+    } else {
+      statement.classList.add('in');
+    }
   </script>
 
 </body>
